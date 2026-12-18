@@ -432,6 +432,7 @@ export default function App() {
         <footer className="app-footer">
           <span>Unofficial fan project — not affiliated with or endorsed by FIFA or any football federation.</span>
           <span>Player images via <a href="https://commons.wikimedia.org" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> (CC BY-SA). Elo ratings from public historical data.</span>
+          <span>Built by <a href="https://www.eljorgetorres.com" target="_blank" rel="noopener noreferrer">Jorge Torres</a></span>
         </footer>
       </div>
     </>

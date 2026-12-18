@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { TEAMS } from '../data/teams.js';
-import { GROUP_STANDINGS, GROUP_NAMES, REMAINING_MATCHES } from '../data/groups.js';
+import { GROUP_STANDINGS, GROUP_NAMES } from '../data/groups.js';
 import { computeAllGroupStatuses } from '../utils/groupStatus.js';
 import { rankGroupRows, playedGroupMatches } from '../utils/standings.js';
 import {
@@ -121,12 +121,12 @@ function GroupCard({
   );
 }
 
-export default function GroupsView({ probs, simMethod, predictionMode, playerPhotos }) {
+export default function GroupsView({ simMethod, predictionMode, playerPhotos }) {
   const [selectedTeam, setSelectedTeam] = useState(null);
 
   const groupStatuses = useMemo(
     () => computeAllGroupStatuses(),
-    [GROUP_STANDINGS, REMAINING_MATCHES],
+    [],
   );
 
   // Single source of truth: compute all predicted standings once, then derive

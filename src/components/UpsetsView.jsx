@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { TEAMS } from '../data/teams.js';
 import { UPCOMING_MATCHES } from '../data/upcomingMatches.js';
 import { getPrediction } from '../utils/simulation.js';
@@ -21,6 +21,7 @@ function formatDateHeader(utcMs) {
 }
 
 const LEVEL_LABEL = { HIGH: 'HIGH', MED: 'MEDIUM', LOW: 'LOW' };
+const INITIAL_NOW = Date.now();
 
 // ── Predicted-score tunables ────────────────────────────────────────────────
 // MARGIN: how aggressively chaos bends the scoreline toward the underdog.
@@ -87,8 +88,6 @@ function ChaosCard({ match, simMethod, predictionMode, now, playerPhotos }) {
   const dogWinAdj  = Math.min(90, Math.max(2, dogWinBase + chaos.deltaForDog));
   const favWinBase = isFavHome ? pred.homeWin : pred.awayWin;
   const favWinAdj  = Math.max(5, favWinBase - chaos.deltaForDog);
-  const drawBase   = pred.draw;
-
   const homeWinAdj = isFavHome ? favWinAdj : dogWinAdj;
   const awayWinAdj = isFavHome ? dogWinAdj : favWinAdj;
 
@@ -251,7 +250,12 @@ function ChaosCard({ match, simMethod, predictionMode, now, playerPhotos }) {
 }
 
 export default function UpsetsView({ simMethod, predictionMode, playerPhotos }) {
-  const now = Date.now();
+  const [now, setNow] = useState(INITIAL_NOW);
+  useEffect(() => {
+    const updateNow = () => setNow(Date.now());
+    const interval = setInterval(updateNow, 30000);
+    return () => clearInterval(interval);
+  }, []);
 
   const todayET    = getETDateStr(now);
   const tomorrowET = getETDateStr(now + 86400000);

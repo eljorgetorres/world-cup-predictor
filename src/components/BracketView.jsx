@@ -483,8 +483,8 @@ function MatchupModal({ matchId, sp, advProbs, predictionMode, simMethod, player
 // ─── Main ─────────────────────────────────────────────────────────────────────
 export default function BracketView({ probs, slotProbs, matchupTable, predictionMode, simMethod, playerPhotos }) {
   const scrollRef       = useRef(null);
-  const prevStartIdxRef = useRef(0);
   const [startRound, setStartRound] = useState('r32');
+  const [slideDir, setSlideDir] = useState('back');
   const [activeMatchId, setActiveMatchId] = useState(null);
 
   // KO win prob respects the currently selected simulation method
@@ -501,9 +501,11 @@ export default function BracketView({ probs, slotProbs, matchupTable, prediction
   const startIdx      = ALL_ROUNDS.findIndex(r => r.id === startRound);
   const visibleRounds = ALL_ROUNDS.slice(startIdx);
 
-  const slideDir = startIdx > prevStartIdxRef.current ? 'fwd' : 'back';
-  useEffect(() => { prevStartIdxRef.current = startIdx; }, [startIdx]);
-
+  function selectRound(roundId) {
+    const nextIdx = ALL_ROUNDS.findIndex(round => round.id === roundId);
+    setSlideDir(nextIdx > startIdx ? 'fwd' : 'back');
+    setStartRound(roundId);
+  }
   const layout = useMemo(
     () => makeLayout(visibleRounds[0].order),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -514,9 +516,9 @@ export default function BracketView({ probs, slotProbs, matchupTable, prediction
     if (scrollRef.current) scrollRef.current.scrollLeft = 0;
   }, [startRound]);
 
-  const goBack = useCallback(() => {
-    if (startIdx > 0) setStartRound(ALL_ROUNDS[startIdx - 1].id);
-  }, [startIdx]);
+  function goBack() {
+    if (startIdx > 0) selectRound(ALL_ROUNDS[startIdx - 1].id);
+  }
 
   if (!probs || !slotProbs) return null;
 
@@ -538,7 +540,7 @@ export default function BracketView({ probs, slotProbs, matchupTable, prediction
                   cardTop={layout.cardTop}
                   total={layout.total}
                   isStart={i === 0}
-                  onActivate={() => setStartRound(r.id)}
+                  onActivate={() => selectRound(r.id)}
                   onBack={i === 0 && startIdx > 0 ? goBack : null}
                   predictionMode={predictionMode}
                   onCardClick={setActiveMatchId}

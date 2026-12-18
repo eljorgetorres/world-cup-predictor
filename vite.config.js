@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import { buildMatchupTable, getSlotProbs, runSimulation } from './src/utils/simulation.js'
+import { getSlotProbs, runSimulation } from './src/utils/simulation.js'
 
 const INITIAL_SIM_ID = '\0virtual:initial-sim'
 
@@ -14,16 +14,10 @@ function initialSimulationPlugin() {
       hybrid: runSimulation(60000, 'hybrid'),
     }
     const slotProbs = getSlotProbs(40000)
-    const matchupTables = {
-      elo: buildMatchupTable('elo'),
-      poisson: buildMatchupTable('poisson'),
-      hybrid: buildMatchupTable('hybrid'),
-    }
 
     return [
       `export const allProbs = ${JSON.stringify(allProbs)};`,
       `export const slotProbs = ${JSON.stringify(slotProbs)};`,
-      `export const matchupTables = ${JSON.stringify(matchupTables)};`,
     ].join('\n')
   }
 

@@ -1,8 +1,8 @@
-import { useState, useEffect, Fragment } from 'react';
+import { useState, useEffect, useMemo, Fragment } from 'react';
 import './flags.css';
 import './App.css';
-import { getPrediction, SIM_METHODS } from './utils/simulation.js';
-import { allProbs, matchupTables, slotProbs } from 'virtual:initial-sim';
+import { buildMatchupTable, getPrediction, SIM_METHODS } from './utils/simulation.js';
+import { allProbs, slotProbs } from 'virtual:initial-sim';
 import WinnerBanner from './components/WinnerBanner.jsx';
 import GroupsView from './components/GroupsView.jsx';
 import BracketView from './components/BracketView.jsx';
@@ -280,6 +280,10 @@ export default function App() {
   const [predictionMode, setPredictionMode] = useState(false);
   const playerPhotos = EMPTY_PLAYER_PHOTOS;
   const simResults = allProbs[simMethod];
+  const matchupTable = useMemo(
+    () => view === 'bracket' ? buildMatchupTable(simMethod) : null,
+    [view, simMethod],
+  );
 
   return (
     <>
@@ -344,7 +348,7 @@ export default function App() {
               <BracketView
                 probs={simResults}
                 slotProbs={slotProbs}
-                matchupTable={matchupTables?.[simMethod]}
+                matchupTable={matchupTable}
                 predictionMode={predictionMode}
                 simMethod={simMethod}
                 playerPhotos={playerPhotos}

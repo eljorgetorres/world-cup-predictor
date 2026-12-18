@@ -1,8 +1,9 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { TEAMS } from '../data/teams.js';
 import { LINEUPS } from '../data/lineups.js';
 import { GROUP_STANDINGS } from '../data/groups.js';
 import FlagIcon from './FlagIcon.jsx';
+import { fetchTeamPhotos } from '../utils/playerPhotos.js';
 
 const BENCH_POS_PRIORITY = {
   ST: 0, CF: 0, FW: 0, RW: 0, LW: 0, AM: 0,
@@ -14,8 +15,6 @@ const BENCH_POS_PRIORITY = {
 function parseLines(formation) {
   return [1, ...formation.split('-').map(Number)];
 }
-
-// Photos are preloaded at app startup and passed in as a prop
 
 function PitchSVG() {
   const W = 68, H = 105;
@@ -168,12 +167,21 @@ function TeamStatsPanel({ team, teamId }) {
 export default function TeamModal({ teamId, onBack, backLabel = 'Back', playerPhotos }) {
   const team = TEAMS[teamId];
   const lineup = LINEUPS[teamId];
+  const [teamPhotos, setTeamPhotos] = useState({});
 
   useEffect(() => {
     const onKey = e => { if (e.key === 'Escape') onBack(); };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [onBack]);
+
+  useEffect(() => {
+    let active = true;
+    fetchTeamPhotos(teamId).then(photos => {
+      if (active) setTeamPhotos(photos);
+    });
+    return () => { active = false; };
+  }, [teamId]);
 
   if (!team) return null;
 
@@ -203,7 +211,11 @@ export default function TeamModal({ teamId, onBack, backLabel = 'Back', playerPh
                 <div className="lineup-label">
                   Formation: <strong>{lineup.formation}</strong>
                 </div>
-                <LineupGrid starting={lineup.starting} formation={lineup.formation} playerPhotos={playerPhotos} />
+                <LineupGrid
+                  starting={lineup.starting}
+                  formation={lineup.formation}
+                  playerPhotos={{ ...playerPhotos, ...teamPhotos }}
+                />
               </div>
               <div className="team-stats-col">
                 <TeamStatsPanel team={team} teamId={teamId} />

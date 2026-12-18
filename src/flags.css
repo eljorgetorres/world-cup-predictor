@@ -1,0 +1,62 @@
+.fi {
+  background-size: contain;
+  background-position: 50%;
+  background-repeat: no-repeat;
+  position: relative;
+  display: inline-block;
+  width: 1.333333em;
+  line-height: 1em;
+}
+
+.fi::before {
+  content: " ";
+}
+
+.fi-ar { background-image: url('../node_modules/flag-icons/flags/4x3/ar.svg?no-inline'); }
+.fi-es { background-image: url('../node_modules/flag-icons/flags/4x3/es.svg?no-inline'); }
+.fi-fr { background-image: url('../node_modules/flag-icons/flags/4x3/fr.svg?no-inline'); }
+.fi-gb-eng { background-image: url('../node_modules/flag-icons/flags/4x3/gb-eng.svg?no-inline'); }
+.fi-pt { background-image: url('../node_modules/flag-icons/flags/4x3/pt.svg?no-inline'); }
+.fi-br { background-image: url('../node_modules/flag-icons/flags/4x3/br.svg?no-inline'); }
+.fi-ma { background-image: url('../node_modules/flag-icons/flags/4x3/ma.svg?no-inline'); }
+.fi-nl { background-image: url('../node_modules/flag-icons/flags/4x3/nl.svg?no-inline'); }
+.fi-be { background-image: url('../node_modules/flag-icons/flags/4x3/be.svg?no-inline'); }
+.fi-de { background-image: url('../node_modules/flag-icons/flags/4x3/de.svg?no-inline'); }
+.fi-hr { background-image: url('../node_modules/flag-icons/flags/4x3/hr.svg?no-inline'); }
+.fi-us { background-image: url('../node_modules/flag-icons/flags/4x3/us.svg?no-inline'); }
+.fi-co { background-image: url('../node_modules/flag-icons/flags/4x3/co.svg?no-inline'); }
+.fi-mx { background-image: url('../node_modules/flag-icons/flags/4x3/mx.svg?no-inline'); }
+.fi-uy { background-image: url('../node_modules/flag-icons/flags/4x3/uy.svg?no-inline'); }
+.fi-jp { background-image: url('../node_modules/flag-icons/flags/4x3/jp.svg?no-inline'); }
+.fi-ec { background-image: url('../node_modules/flag-icons/flags/4x3/ec.svg?no-inline'); }
+.fi-sn { background-image: url('../node_modules/flag-icons/flags/4x3/sn.svg?no-inline'); }
+.fi-at { background-image: url('../node_modules/flag-icons/flags/4x3/at.svg?no-inline'); }
+.fi-ch { background-image: url('../node_modules/flag-icons/flags/4x3/ch.svg?no-inline'); }
+.fi-ir { background-image: url('../node_modules/flag-icons/flags/4x3/ir.svg?no-inline'); }
+.fi-kr { background-image: url('../node_modules/flag-icons/flags/4x3/kr.svg?no-inline'); }
+.fi-au { background-image: url('../node_modules/flag-icons/flags/4x3/au.svg?no-inline'); }
+.fi-se { background-image: url('../node_modules/flag-icons/flags/4x3/se.svg?no-inline'); }
+.fi-no { background-image: url('../node_modules/flag-icons/flags/4x3/no.svg?no-inline'); }
+.fi-ci { background-image: url('../node_modules/flag-icons/flags/4x3/ci.svg?no-inline'); }
+.fi-eg { background-image: url('../node_modules/flag-icons/flags/4x3/eg.svg?no-inline'); }
+.fi-tn { background-image: url('../node_modules/flag-icons/flags/4x3/tn.svg?no-inline'); }
+.fi-gb-sct { background-image: url('../node_modules/flag-icons/flags/4x3/gb-sct.svg?no-inline'); }
+.fi-ca { background-image: url('../node_modules/flag-icons/flags/4x3/ca.svg?no-inline'); }
+.fi-tr { background-image: url('../node_modules/flag-icons/flags/4x3/tr.svg?no-inline'); }
+.fi-cz { background-image: url('../node_modules/flag-icons/flags/4x3/cz.svg?no-inline'); }
+.fi-dz { background-image: url('../node_modules/flag-icons/flags/4x3/dz.svg?no-inline'); }
+.fi-cd { background-image: url('../node_modules/flag-icons/flags/4x3/cd.svg?no-inline'); }
+.fi-ba { background-image: url('../node_modules/flag-icons/flags/4x3/ba.svg?no-inline'); }
+.fi-py { background-image: url('../node_modules/flag-icons/flags/4x3/py.svg?no-inline'); }
+.fi-sa { background-image: url('../node_modules/flag-icons/flags/4x3/sa.svg?no-inline'); }
+.fi-gh { background-image: url('../node_modules/flag-icons/flags/4x3/gh.svg?no-inline'); }
+.fi-za { background-image: url('../node_modules/flag-icons/flags/4x3/za.svg?no-inline'); }
+.fi-iq { background-image: url('../node_modules/flag-icons/flags/4x3/iq.svg?no-inline'); }
+.fi-qa { background-image: url('../node_modules/flag-icons/flags/4x3/qa.svg?no-inline'); }
+.fi-uz { background-image: url('../node_modules/flag-icons/flags/4x3/uz.svg?no-inline'); }
+.fi-cv { background-image: url('../node_modules/flag-icons/flags/4x3/cv.svg?no-inline'); }
+.fi-pa { background-image: url('../node_modules/flag-icons/flags/4x3/pa.svg?no-inline'); }
+.fi-nz { background-image: url('../node_modules/flag-icons/flags/4x3/nz.svg?no-inline'); }
+.fi-cw { background-image: url('../node_modules/flag-icons/flags/4x3/cw.svg?no-inline'); }
+.fi-jo { background-image: url('../node_modules/flag-icons/flags/4x3/jo.svg?no-inline'); }
+.fi-ht { background-image: url('../node_modules/flag-icons/flags/4x3/ht.svg?no-inline'); }

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://predict2026worldcup.vercel.app/sitemap.xml

@@ -1,7 +1,8 @@
 import { useState, useEffect, Fragment } from 'react';
-import 'flag-icons/css/flag-icons.min.css';
+import './flags.css';
 import './App.css';
-import { runSimulation, getSlotProbs, buildMatchupTable, getPrediction, SIM_METHODS } from './utils/simulation.js';
+import { getPrediction, SIM_METHODS } from './utils/simulation.js';
+import { allProbs, matchupTables, slotProbs } from 'virtual:initial-sim';
 import WinnerBanner from './components/WinnerBanner.jsx';
 import GroupsView from './components/GroupsView.jsx';
 import BracketView from './components/BracketView.jsx';
@@ -9,62 +10,10 @@ import UpsetsView from './components/UpsetsView.jsx';
 import TeamModal from './components/TeamModal.jsx';
 import FlagIcon from './components/FlagIcon.jsx';
 import { TEAMS } from './data/teams.js';
-import { GROUP_STANDINGS } from './data/groups.js';
 import { UPCOMING_MATCHES } from './data/upcomingMatches.js';
-import { LINEUPS } from './data/lineups.js';
-import { PLAYER_WIKI } from './data/playerWiki.js';
 
-// ─── Photo preload ─────────────────────────────────────────────────────────
-
-async function fetchPhotoBatch(batch) {
-  const wikiToName = {};
-  const titles = batch.map(({ playerName, wikiTitle }) => {
-    wikiToName[wikiTitle] = playerName;
-    return wikiTitle;
-  }).join('|');
-
-  try {
-    const { query } = await fetch(
-      `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(titles)}&prop=pageimages&format=json&pithumbsize=100&origin=*&redirects=1`
-    ).then(r => r.json());
-    if (!query?.pages) return {};
-
-    const resolvedMap = { ...wikiToName };
-    if (query.normalized) for (const { from, to } of query.normalized) { if (resolvedMap[from]) resolvedMap[to] = resolvedMap[from]; }
-    if (query.redirects)  for (const { from, to } of query.redirects)  { if (resolvedMap[from]) resolvedMap[to] = resolvedMap[from]; }
-
-    const result = {};
-    for (const page of Object.values(query.pages)) {
-      if (page.thumbnail?.source && resolvedMap[page.title]) result[resolvedMap[page.title]] = page.thumbnail.source;
-    }
-    return result;
-  } catch { return {}; }
-}
-
-async function preloadAllPhotos() {
-  const seen = new Set();
-  const entries = [];
-  for (const lineup of Object.values(LINEUPS)) {
-    for (const p of lineup.starting) {
-      const wikiTitle = PLAYER_WIKI[p.name] ?? p.name;
-      if (!seen.has(wikiTitle)) { seen.add(wikiTitle); entries.push({ playerName: p.name, wikiTitle }); }
-    }
-  }
-  if (!entries.length) return {};
-
-  const BATCH = 50;
-  const run = arr => {
-    const batches = [];
-    for (let i = 0; i < arr.length; i += BATCH) batches.push(arr.slice(i, i + BATCH));
-    return Promise.all(batches.map(fetchPhotoBatch)).then(r => Object.assign({}, ...r));
-  };
-
-  const photos = await run(entries);
-  const fallback = entries.filter(({ playerName }) => !photos[playerName])
-                          .map(({ playerName }) => ({ playerName, wikiTitle: `${playerName} (footballer)` }));
-  if (fallback.length) Object.assign(photos, await run(fallback));
-  return photos;
-}
+const EMPTY_PLAYER_PHOTOS = {};
+const INITIAL_NOW = Date.now();
 
 // ─── Time helpers ───────────────────────────────────────────────────────────
 
@@ -121,9 +70,11 @@ function MatchPair({ match }) {
 }
 
 function NextMatch() {
-  const [now, setNow] = useState(Date.now());
+  const [now, setNow] = useState(INITIAL_NOW);
   useEffect(() => {
-    const id = setInterval(() => setNow(Date.now()), 30000);
+    const updateNow = () => setNow(Date.now());
+    updateNow();
+    const id = setInterval(updateNow, 30000);
     return () => clearInterval(id);
   }, []);
 
@@ -274,9 +225,11 @@ function GameCard({ match, simMethod, predictionMode, playerPhotos, now }) {
 // ─── Games View ─────────────────────────────────────────────────────────────
 
 function GamesView({ simMethod, predictionMode, playerPhotos }) {
-  const [now, setNow] = useState(Date.now());
+  const [now, setNow] = useState(INITIAL_NOW);
   useEffect(() => {
-    const id = setInterval(() => setNow(Date.now()), 30000);
+    const updateNow = () => setNow(Date.now());
+    updateNow();
+    const id = setInterval(updateNow, 30000);
     return () => clearInterval(id);
   }, []);
 
@@ -323,33 +276,10 @@ function GamesView({ simMethod, predictionMode, playerPhotos }) {
 
 export default function App() {
   const [view, setView] = useState('upsets');
-  const [allProbs, setAllProbs] = useState(null);
-  const [slotProbs, setSlotProbs] = useState(null);
-  const [matchupTables, setMatchupTables] = useState(null);
   const [simMethod, setSimMethod] = useState('elo');
   const [predictionMode, setPredictionMode] = useState(false);
-  const [playerPhotos, setPlayerPhotos] = useState({});
-
-  useEffect(() => {
-    const t = setTimeout(() => {
-      setAllProbs({
-        elo:     runSimulation(60000, 'elo'),
-        poisson: runSimulation(60000, 'poisson'),
-        hybrid:  runSimulation(60000, 'hybrid'),
-      });
-      setSlotProbs(getSlotProbs(40000));
-      setMatchupTables({
-        elo:     buildMatchupTable('elo'),
-        poisson: buildMatchupTable('poisson'),
-        hybrid:  buildMatchupTable('hybrid'),
-      });
-    }, 50);
-    preloadAllPhotos().then(setPlayerPhotos);
-    return () => clearTimeout(t);
-  }, []);
-
-  const loading = !allProbs || !slotProbs;
-  const simResults = allProbs?.[simMethod];
+  const playerPhotos = EMPTY_PLAYER_PHOTOS;
+  const simResults = allProbs[simMethod];
 
   return (
     <>
@@ -383,13 +313,7 @@ export default function App() {
 
       {/* Constrained content */}
       <div className="app">
-        {loading ? (
-          <div className="loading">
-            <div className="spinner" />
-            <span>Running tournament simulation…</span>
-          </div>
-        ) : (
-          <>
+        <>
             <WinnerBanner probs={simResults} method={simMethod} playerPhotos={playerPhotos} />
 
             {/* Nav sits directly under champion panel */}
@@ -426,8 +350,7 @@ export default function App() {
                 playerPhotos={playerPhotos}
               />
             )}
-          </>
-        )}
+        </>
 
         <footer className="app-footer">
           <span>Unofficial fan project — not affiliated with or endorsed by FIFA or any football federation.</span>

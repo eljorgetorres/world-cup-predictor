@@ -6,11 +6,6 @@ import FlagIcon from './FlagIcon.jsx';
 
 const METHOD_LABELS = { elo: 'ELO', poisson: 'DIXON-COLES', hybrid: 'BLEND' };
 
-function gdStr(gf, ga) {
-  const d = gf - ga;
-  return d > 0 ? `+${d}` : `${d}`;
-}
-
 export default function WinnerBanner({ probs, method, playerPhotos }) {
   const [selectedTeam, setSelectedTeam] = useState(null);
 

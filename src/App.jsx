@@ -292,8 +292,7 @@ export default function App() {
         <div className="wc-topbar">
           <div className="wc-topbar-left">
             <div className="wc-header-title">
-              <div className="wc-header-pre">WORLD CUP 2026</div>
-              <h1 className="wc-header-main">PREDICTOR</h1>
+              <h1 className="wc-header-main">2026 World Cup Bracket Predictor</h1>
             </div>
             <NextMatch />
           </div>

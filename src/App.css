@@ -86,11 +86,12 @@ body {
 
 .wc-header-main {
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: 34px;
+  font-size: clamp(22px, 2.4vw, 30px);
   font-weight: 900;
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
   color: #FFFFFF;
   line-height: 1;
+  white-space: nowrap;
 }
 
 .wc-topbar-right {
@@ -2343,6 +2344,10 @@ body {
   .game-side   { padding: 18px 20px; }
 }
 
+@media (max-width: 1120px) {
+  .wc-header-next { display: none; }
+}
+
 @media (max-width: 700px) {
   .winner-banner-body { flex-direction: column; }
   .winner-top1 { width: 100%; flex-direction: row; border-right: none; border-bottom: 1px solid var(--border); border-top-width: 0; border-left: 3px solid var(--accent-warm); }
@@ -2354,32 +2359,45 @@ body {
   .bench-list { gap: 3px; }
   .game-card-right { display: none; }
   .game-card-divider { display: none; }
-  .wc-header-next { display: none; }
-  .wc-topbar { gap: 12px; }
-  .wc-topbar-left { flex: 1 1 0; }
-  .wc-header-title {
-    flex: 0 1 auto;
-    width: calc(100vw - 220px);
-    max-width: 170px;
-    min-width: 0;
-  }
-  .wc-header-pre { font-size: 10px; letter-spacing: 3px; }
-  .wc-header-main {
-    font-size: clamp(14px, 4.2vw, 16px);
-    letter-spacing: 0.3px;
-    line-height: 1.05;
-    overflow-wrap: normal;
-  }
-  .header-method-picker { gap: 1px; }
-  .header-method-label { display: none; }
-  .header-method-btn {
-    padding: 3px 5px;
-    font-size: 10px;
-    letter-spacing: 0.4px;
-  }
   .game-center { padding: 14px 12px; min-width: 72px; }
   .game-side { padding: 14px 14px; }
   .game-goals { font-size: 34px; }
+}
+
+@media (max-width: 640px) {
+  .wc-topbar {
+    height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px 16px;
+  }
+  .wc-topbar-left,
+  .wc-topbar-right,
+  .wc-header-title {
+    width: 100%;
+    max-width: none;
+  }
+  .wc-header-main {
+    font-size: clamp(18px, 5vw, 22px);
+    line-height: 1.1;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+  .header-method-label { display: none; }
+  .header-method-picker {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+  .header-method-btn {
+    padding: 8px 6px;
+    min-height: 36px;
+    font-size: 12px;
+    letter-spacing: 0.6px;
+    text-align: center;
+  }
 }
 
 /* ─── Footer ─────────────────────────────────────────────────────── */

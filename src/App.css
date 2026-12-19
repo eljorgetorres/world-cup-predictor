@@ -2355,6 +2355,28 @@ body {
   .game-card-right { display: none; }
   .game-card-divider { display: none; }
   .wc-header-next { display: none; }
+  .wc-topbar { gap: 12px; }
+  .wc-topbar-left { flex: 1 1 0; }
+  .wc-header-title {
+    flex: 0 1 auto;
+    width: calc(100vw - 220px);
+    max-width: 170px;
+    min-width: 0;
+  }
+  .wc-header-pre { font-size: 10px; letter-spacing: 3px; }
+  .wc-header-main {
+    font-size: clamp(14px, 4.2vw, 16px);
+    letter-spacing: 0.3px;
+    line-height: 1.05;
+    overflow-wrap: normal;
+  }
+  .header-method-picker { gap: 1px; }
+  .header-method-label { display: none; }
+  .header-method-btn {
+    padding: 3px 5px;
+    font-size: 10px;
+    letter-spacing: 0.4px;
+  }
   .game-center { padding: 14px 12px; min-width: 72px; }
   .game-side { padding: 14px 14px; }
   .game-goals { font-size: 34px; }
